@@ -26,7 +26,7 @@ The file `output/all_bones.noise-raw.ours/snapshots/snapshot.pth.tar` contains t
 
 1.cd to `experiments/all_bones.noise-raw.ours`
 
-2.python test.py --snapshot=[the_path_of_the model checkpoints] 
+2.python test.py --snapshot=[the_path_of_the_model_checkpoints] 
 
 
 
