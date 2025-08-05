@@ -1,36 +1,33 @@
-## 环境安装
-1.自行安装python3.8以及对应cuda版本的pytorch
+## Environment Setup
+1.Manually install Python 3.8 and the corresponding CUDA-compatible version of PyTorch.
 
-2.执行命令pip install -r requirements.txt；如若不成功可逐一安装
+2.Run the command pip install -r requirements.txt. If it fails, install the dependencies individually.
 
-3.执行命令python setup.py build develop
+3.Run python setup.py build develop.
 
-4.如若在运行代码时仍有包缺失，补充安装即可
+4.If there are still missing packages during runtime, install them as needed.
 
-## 运行代码
-您需修改以下文件中TODO部分来适配您自己的数据：
+## Dataset
+Download the data from our Google driver for runing the code on your end: `https://drive.google.com/drive/folders/1fjPDY-6DubeHfzQjARmRkrZyKjhrgMM3?usp=drive_link`
 
-1.geotransformer/datasets/registration/example/dataset.py：修改用于读取ground truth transformation矩阵的代码
+## Running the Code
+### Training
+1.Modify the `_C.data.dataset_root` variable in `experiments/all_bones.noise-raw.ours/config.py` to the path of dataset downloaded from our Google driver.
 
-2.experiments/example/config.py：修改"_C.data.dataset_root"变量为您的数据路径
+2.cd to `experiments/all_bones.noise-raw.ours`
 
-3.experiments/example/test.py：测试时如果不需要可视化，只需要量化指标，将对应函数中的vis变量赋值为False
+3.Run the command `python trainval.py`
 
-完成以上后即可开始训练：
+The model checkpoints after each training epoch are saved in `output/all_bones.noise-raw.ours/snapshots`.
+The file `output/all_bones.noise-raw.ours/snapshots/snapshot.pth.tar` contains the model parameters from the final epoch.
 
-1.cd experiments/example
 
-2.python trainval.py
+### Testing
 
-训练生成的日志，模型参数等保存在output/example中
+1.cd to `experiments/all_bones.noise-raw.ours`
 
-测试：
+2.python test.py --snapshot=[the path_of_the model checkpoints] 
 
-1.cd experiments/example
-
-2.python test.py --snapshot=[保存的模型参数路径] 
-
-其中训练中每个epoch后的模型参数路径保存在output/example/snapshots中，output/example/snapshots/snapshot.pth.tar为最后一个epoch的模型参数路径
 
 
 
